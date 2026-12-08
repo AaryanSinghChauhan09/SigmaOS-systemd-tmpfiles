@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-systemd-tmpfiles — tmpfiles.d(5) management CLI.
 //!
 //! Commands:

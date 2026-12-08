@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-systemd-tmpfiles: tmpfiles.d(5) parser, store, and apply.
 //!
