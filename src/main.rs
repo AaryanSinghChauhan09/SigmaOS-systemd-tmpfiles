@@ -24,9 +24,7 @@ fn fail(msg: impl std::fmt::Display) -> ExitCode {
     ExitCode::FAILURE
 }
 
-fn usage() -> ! {
-    eprintln!(
-        "usage: sigmaos-systemd-tmpfiles [--conf PATH] <command>\n\
+const USAGE: &str = "usage: sigmaos-systemd-tmpfiles [--conf PATH] <command>\n\
          \n\
          commands:\n\
          \x20 add <type> <path> [mode] [user] [group] [age] [arg]\n\
@@ -34,9 +32,16 @@ fn usage() -> ! {
          \x20 rm <line-no>\n\
          \x20 check [file|dir]\n\
          \x20 apply <create|clean|remove>\n\
-         \x20 dir <path>"
-    );
+         \x20 dir <path>";
+
+fn usage() -> ! {
+    eprintln!("{USAGE}");
     std::process::exit(2);
+}
+
+fn help() -> ! {
+    println!("{USAGE}");
+    std::process::exit(0);
 }
 
 fn store_from(args: &[String]) -> Result<(TmpfilesStore, Vec<String>), ExitCode> {
@@ -61,7 +66,7 @@ fn store_from(args: &[String]) -> Result<(TmpfilesStore, Vec<String>), ExitCode>
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.iter().any(|a| a == "--help" || a == "-h") {
-        usage();
+        help();
     }
     let (store, rest) = match store_from(&args) {
         Ok(v) => v,
