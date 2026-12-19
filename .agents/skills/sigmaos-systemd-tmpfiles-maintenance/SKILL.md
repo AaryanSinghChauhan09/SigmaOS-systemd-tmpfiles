@@ -1,6 +1,6 @@
 ---
 name: sigmaos-systemd-tmpfiles-maintenance
-description: Maintain SigmaOS-systemd-tmpfiles (system): systemd tmpfiles
+description: "Maintain SigmaOS-systemd-tmpfiles (system): systemd tmpfiles"
 ---
 
 # SigmaOS-systemd-tmpfiles Maintenance & Parity Skill
