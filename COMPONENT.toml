@@ -7,7 +7,7 @@ description = "systemd tmpfiles"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["sigmaos-systemd-tmpfiles"]
 depends_on = []
 
 [maturity]
