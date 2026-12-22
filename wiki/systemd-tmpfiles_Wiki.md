@@ -4,7 +4,7 @@ systemd tmpfiles
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-systemd-tmpfiles`
 - **Maturity:** Implemented
 - **Language:** rust
 
